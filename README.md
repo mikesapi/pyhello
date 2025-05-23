@@ -1,50 +1,74 @@
 # pyhello
 
-Boilerplate code and helper to get a simple Python 3.8 program up and running.
+Boilerplate code and helper to get a simple Python 3.10 program up and running.
 
-## Getting Started
+## Setup for development
 
-Download the repo, setup and run the code.
+* Download the repo:
+    ```
+    git clone git@github.com:mikesapi/pyhello.git
+    cd pyhello
+    ```
 
-```
-cd pyhello
-./setup_helper
-```
+* Create Anaconda environment:
+    ```
+    conda create -y -n pyhello python=3.10
+    conda activate pyhello
+    ```
 
-Follow instructions for setup.
+* Install dependencies:
+    ```
+    pip install -r requirements.txt
+    ```
 
-```
-# One option for setting up environment.
-#
-# Paste to setup Anaconda environment:
-$ conda create -n pyhello python=3.8
-$ conda activate pyhello
-#
-# Paste to install requirements, reactivate conda
-$ pip install -r requirements.txt
-$ conda deactivate
-$ conda activate pyhello
-#
-# Add alias 'pyh' to add repo path to PYTHONPATH:
-$ alias pyh="export PYTHONPATH=/home/hugo/software/pyhello"
-$ pyh
-```
+* Install in development mode:
+    ```
+    pip install -e .
+    ```
 
-Check your code.
-```
-$ flake8 main.py
-```
-or
-```
-$ pytest --flake8 main.py
-```
+---
+### Note: Alternative setup using uv
 
-Run it.
-```
-python main.py
-```
+* Create a virtual environment:
+    ```
+    uv venv pyhello --python 3.10 && source pyhello/bin/activate
+    ```
 
-You should see the following output:
-```
-Hello World 42.
-```
+* Install dependencies:
+    ```
+    uv pip install -r requirements.txt
+    ```
+
+* Install in development mode:
+    ```
+    uv pip install -e .
+    ```
+---
+
+* Install pre-commit hook:
+    ```
+    pre-commit install
+    ```
+
+* Run unit tests and check code for compliance.
+    ```
+    pytest
+    ```
+
+* Run scratch tests.
+    ```
+    python tests/scratch/test_dummy.py
+    ```
+
+* Run applications:
+    ```
+    python apps/main.py
+    ```
+
+
+## Setup for installation
+
+* Use pyhello library as part of another project
+    ```
+    pip install "git+https://github.com/mikesapi/pyhello.git"
+    ```

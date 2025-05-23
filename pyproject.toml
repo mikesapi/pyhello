@@ -1,0 +1,33 @@
+[project]
+name = "pyhello"
+description = "A boilerplate python package"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  {name = "Michael Sapienza", email = "mikesapi.code.email@gmail.com" } # Optional
+]
+dynamic = ["version"]
+
+[project.urls]
+"Homepage" = "https://github.com/mikesapi/pyhello"
+
+[build-system]
+requires = [
+    "setuptools>=42",
+    "wheel"
+]
+build-backend = "setuptools.build_meta"
+
+[tool.setuprools.dynamic]
+version = {attr = "package.__version__"}
+
+[tool.setuptools.packages.find]
+where = [
+    "src",
+]
+
+[tool.black]
+line-length = 120
+
+[tool.isort]
+profile = "black"

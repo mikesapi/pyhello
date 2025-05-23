@@ -1,4 +1,15 @@
 [flake8]
-unused-arguments-ignore-abstract-functions = True
-ignore = W504 ANN101
 max-line-length = 120
+unused-arguments-ignore-abstract-functions = True
+ignore = W504 ANN101 W503 IF100 E203
+docstring-convention=numpy
+
+# W504: This warning is used to indicate that a line break occurred after a binary operator. Following PEP 8, it is recommended to break lines before binary operators to improve readability.
+
+# ANN101: This error indicates that a function is missing type annotations for its parameters. Type annotations help in understanding what types of arguments a function expects, enhancing code readability and maintenance.
+
+# W503: This warning denotes a line break before a binary operator. Note that PEP 8, as of the 2016 guidelines, recommends breaking lines before binary operators instead of after, so this warning might be less applicable if you follow this version of PEP 8.
+
+# IF100: This error is raised when imports in a file are not listed in the expected order or grouping, which is usually specified by certain import sorting conventions. Properly ordering imports can make it clearer what dependencies a module has.
+
+# E203: This error is triggered by whitespace before a colon, which is generally not allowed according to PEP 8 guidelines, except in cases involving slices. Proper spacing helps maintain consistent coding style and readability.
