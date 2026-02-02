@@ -6,12 +6,12 @@ import unittest
 from pyhello.common.common_dummy import CommonDummy
 
 
-class TestPipe(unittest.TestCase):
-    """Test Pipe."""
+class TestCommon(unittest.TestCase):
+    """Test Common."""
 
     def test_0_core(self) -> None:
         """Check core."""
-        assert CommonDummy.add_one(30 == 31)
+        assert CommonDummy.add_one(30) == 31
 
 
 if __name__ == "__main__":

@@ -3,10 +3,40 @@ name = "pyhello"
 description = "A boilerplate python package"
 readme = "README.md"
 requires-python = ">=3.10"
+version = "0.0.1"
 authors = [
-  {name = "Michael Sapienza", email = "mikesapi.code.email@gmail.com" } # Optional
+  {name = "Michael Sapienza", email = "mikesapi.code.email@gmail.com" }
 ]
-dynamic = ["version"]
+
+[tool.uv]
+dev-dependencies = [
+    "ruff==0.12.0",
+    "pre-commit==4.1.0",
+    "pytest==8.3.4",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # pyflakes
+    "I",  # isort
+    "B",  # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+    "ARG001", # unused arguments in functions
+]
+ignore = [
+    "E501",  # line too long, handled by black
+]
+
+[tool.ruff.lint.pyupgrade]
+# Preserve types, even if a file imports `from __future__ import annotations`.
+keep-runtime-typing = true
 
 [project.urls]
 "Homepage" = "https://github.com/mikesapi/pyhello"
@@ -18,16 +48,10 @@ requires = [
 ]
 build-backend = "setuptools.build_meta"
 
-[tool.setuprools.dynamic]
-version = {attr = "package.__version__"}
-
 [tool.setuptools.packages.find]
 where = [
     "src",
 ]
 
-[tool.black]
-line-length = 120
-
-[tool.isort]
-profile = "black"
+[tool.pytest.ini_options]
+filterwarnings = []
