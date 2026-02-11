@@ -29,6 +29,7 @@ select = [
     "C4",  # flake8-comprehensions
     "UP",  # pyupgrade
     "ARG001", # unused arguments in functions
+    "LOG",  # flake8-logging
 ]
 ignore = [
     "E501",  # line too long, handled by black
