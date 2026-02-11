@@ -17,8 +17,8 @@ def main() -> None:
     logger = logging.getLogger()
     logger.setLevel(logging.DEBUG)
     logger.addHandler(logging.StreamHandler(sys.stdout))
-    logging.info(f"Add one: {CommonDummy.add_one(args.magic_number)}")
-    logging.info(f"Subtract one: {ToolsDummy.subtract_one(args.magic_number)}")
+    logger.info(f"Add one: {CommonDummy.add_one(args.magic_number)}")
+    logger.info(f"Subtract one: {ToolsDummy.subtract_one(args.magic_number)}")
 
 
 if __name__ == "__main__":
